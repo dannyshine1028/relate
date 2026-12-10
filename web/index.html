@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare the impact and test evidence of two release candidates with Relate.">
+  <title>ReleaseTrace · Evidence comparison</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">↳</span> ReleaseTrace</div>
+      <span class="source">Relate · releases.rl</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <div>
+        <h1>Release evidence</h1>
+        <p>Compare which customer workflows a change touches and which tests ran against each candidate.</p>
+      </div>
+      <button id="refresh" type="button">Refresh from Relate</button>
+    </section>
+    <p class="dataset">Fictional storefront · sample test records</p>
+    <p id="status" role="status">Querying the local Relate store…</p>
+    <section id="comparison" class="comparison" aria-label="Release candidate comparison" aria-busy="true"></section>
+    <details class="method">
+      <summary>How evidence is counted</summary>
+      <p>Relate follows changed endpoints to the workflows that call them, then finds the tests that cover those workflows and the candidates on which they ran. A workflow is verified when every linked test has a passing latest attempt on the candidate being reviewed. A previous candidate’s run is shown as context. Coverage is limited to the modeled workflows.</p>
+    </details>
+  </main>
+</body>
+</html>
